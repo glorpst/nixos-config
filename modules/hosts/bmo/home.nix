@@ -33,7 +33,6 @@
       };
 
       imports = [
-        ./../../../home-manager
         inputs.nvf.homeModules.default
       ];
 
@@ -77,6 +76,17 @@
           # pull.rebase = true;
           url."git@github.com:".insteadOf = "https://github.com/";
         };
+      };
+
+      programs.tmux = {
+        enable = true;
+        plugins = with pkgs.tmuxPlugins; [
+          sensible
+          rose-pine
+        ];
+        extraConfig = ''
+          source-file -q ${config.home.homeDirectory}/nixos/config/tmux/tmux.conf
+        '';
       };
 
       home.packages = with pkgs; [

@@ -12,7 +12,23 @@
               vimAlias = true;
 
               # lsp
-              lsp.enable = true;
+              lsp = {
+                enable = true;
+
+                # Guile Scheme LSP
+                servers.guile_ls = {
+                  enable = true;
+                  cmd = [ "${pkgs.guile-lsp-server}/bin/guile-lsp-server" ];
+                  filetypes = [ "scheme" ];
+                };
+
+                # ML (SML) lsp via Millet
+                servers.millet = {
+                  enable = true;
+                  cmd = [ "${pkgs.millet}/bin/millet-ls" ];
+                  filetypes = [ "sml" ];
+                };
+              };
               languages = {
                 enableTreesitter = true;
                 nix.enable = true;
@@ -38,6 +54,20 @@
                     type = [ "black" ];
                   };
                 };
+                ocaml = {
+                  enable = true;
+                  lsp.enable = true;
+                };
+              };
+
+              # Scheme
+              treesitter = {
+                enable = true;
+                indent.enable = false;
+                grammars = with pkgs.vimPlugins.nvim-treesitter-parsers; [
+                  scheme
+                  #sml
+                ];
               };
 
               debugger.nvim-dap = {
@@ -82,7 +112,30 @@
                   package = oil-nvim;
                   setup = "require('oil').setup()";
                 };
+
+                # conjure = {
+                #   package = conjure;
+                # };
+                rainbow-delimiters = {
+                  package = rainbow-delimiters-nvim;
+                };
               };
+
+              extraPackages = with pkgs; [
+                # Scheme
+                guile # some other options: chicken, racket, mitscheme, chibi
+                guile-lsp-server
+
+                # Standard ML (SML)
+                smlnj
+                millet
+
+                # OCaml
+                ocaml
+                dune_3
+                ocamlPackages.ocaml-lsp
+                ocamlPackages.ocamlformat
+              ];
 
               keymaps = [
                 {

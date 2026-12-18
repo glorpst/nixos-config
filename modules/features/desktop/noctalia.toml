@@ -124,7 +124,7 @@ order = [ "widgets" ]
             enabled = true
             fill = "surface_container"
             id = "g6"
-            members = [ "launcher", "workspaces", "media" ]
+            members = [ "launcher", "workspaces", "date-center" ]
             opacity = 1.0
             padding = 6.0
 
@@ -226,7 +226,7 @@ order = [ "widgets" ]
             enabled = true
             fill = "surface_container"
             id = "g6"
-            members = [ "launcher", "workspaces", "media" ]
+            members = [ "launcher", "workspaces", "date-center" ]
             opacity = 1.0
             padding = 6.0
 
@@ -281,7 +281,7 @@ order = [ "widgets" ]
         enabled = true
         fill = "surface_container"
         id = "g6"
-        members = [ "launcher", "workspaces", "media" ]
+        members = [ "launcher", "workspaces", "date-center" ]
         opacity = 1.0
         padding = 6.0
 
@@ -1089,7 +1089,12 @@ type = "sysmon"
 
 [widget.date]
 font_scale = 1.25
-format = "{:%a %d %b}"
+format = "%a %d %b"
+type = "clock"
+
+[widget.date-center]
+font_scale = 1.25
+format = "%H:%M"
 type = "clock"
 
 [widget.input_volume]
