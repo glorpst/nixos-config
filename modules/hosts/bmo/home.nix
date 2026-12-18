@@ -1,7 +1,12 @@
 { inputs, ... }: {
 
   flake.homeManagerModules.laptopHome =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       dotfiles = "${config.home.homeDirectory}/nixos/config";
       create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
@@ -82,10 +87,39 @@
         enable = true;
         plugins = with pkgs.tmuxPlugins; [
           sensible
-          rose-pine
+          {
+            plugin = rose-pine;
+            extraConfig = ''
+              # themes
+              set -g @rose_pine_variant 'moon' # main, moon, dawn
+              set -g @rose_pine_date_time '%H:%M | %a %b %d'
+              set -g @rose_pine_host 'on'
+              set -g @rose_pine_user 'on'
+              set -g @rose_pine_directory 'on'
+              set -g @rose_pine_bar_bg_disable 'on'
+              set -g @rose_pine_bar_bg_disabled_color_option 'default'
+            '';
+          }
         ];
         extraConfig = ''
-          source-file -q ${config.home.homeDirectory}/nixos/config/tmux/tmux.conf
+          set -g mouse on
+          set -g base-index 1
+          set -g pane-base-index 1
+          set-window-option -g pane-base-index 1
+          set-option -g renumber windows on
+          set-option -g detach-on-destroy off
+
+          bind h select-pane -L
+          bind j select-pane -D
+          bind k select-pane -U
+          bind l select-pane -R
+
+          bind | split-window -h -c "#{pane_current_path}"
+          bind - split-window -v -c "#{pane_current_path}"
+
+          bind-key -r f run-shell 'tmux neww ~/nixos/config/tmux/scripts/tmux-sessionizer'
+
+          set -g status-position top
         '';
       };
 
@@ -141,5 +175,6 @@
         source = create_symlink "${dotfiles}/${subpath}";
         recursive = true;
       }) configs;
+
     };
 }
